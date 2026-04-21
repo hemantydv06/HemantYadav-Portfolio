@@ -1,0 +1,913 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Hemant's responsive e-portfolio showcasing software, AI, and hardware projects.">
+  <title>Hemant Yadav | Engineering Portfolio</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Syne:wght@500;700;800&display=swap" rel="stylesheet">
+  
+  <style>
+    /* ==========================================================================
+       CSS VARIABLES & THEME ARCHITECTURE
+       ========================================================================== */
+    :root {
+      /* Deep Space Dark Theme */
+      --bg-base: #05070a;
+      --bg-surface: rgba(15, 20, 30, 0.6);
+      --bg-surface-hover: rgba(25, 32, 45, 0.8);
+      
+      /* Typography */
+      --text-main: #f8fafc;
+      --text-muted: #94a3b8;
+      --text-dark: #0f172a;
+      
+      /* Brand Accents */
+      --primary: #3b82f6;
+      --primary-glow: rgba(59, 130, 246, 0.4);
+      --accent-1: #8b5cf6;
+      --accent-2: #10b981;
+      
+      /* Structural Elements */
+      --border-light: rgba(255, 255, 255, 0.08);
+      --border-glow: rgba(255, 255, 255, 0.15);
+      
+      /* Layout & Shadows */
+      --radius-sm: 8px;
+      --radius-md: 16px;
+      --radius-lg: 24px;
+      --shadow-float: 0 20px 40px rgba(0, 0, 0, 0.4);
+      --container-width: 1280px;
+    }
+
+    /* ==========================================================================
+       RESET & BASE STYLES
+       ========================================================================== */
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      scrollbar-width: thin;
+      scrollbar-color: var(--primary) var(--bg-base);
+    }
+
+    /* Custom Webkit Scrollbar */
+    ::-webkit-scrollbar { width: 8px; }
+    ::-webkit-scrollbar-track { background: var(--bg-base); }
+    ::-webkit-scrollbar-thumb { background: var(--primary); border-radius: 10px; }
+
+    body {
+      font-family: 'Manrope', sans-serif;
+      background-color: var(--bg-base);
+      color: var(--text-main);
+      line-height: 1.6;
+      overflow-x: hidden;
+      position: relative;
+    }
+
+    /* Animated Grid Background */
+    body::before {
+      content: '';
+      position: fixed;
+      inset: 0;
+      z-index: -1;
+      /* Increased opacity from 0.03 to 0.08 here 👇 */
+      background-image: 
+        linear-gradient(to right, rgba(255, 255, 255, 0.08) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(255, 255, 255, 0.08) 1px, transparent 1px);
+      background-size: 40px 40px;
+      mask-image: radial-gradient(circle at center, black 40%, transparent 100%);
+      -webkit-mask-image: radial-gradient(circle at center, black 40%, transparent 100%);
+    }
+
+    h1, h2, h3, h4 {
+      font-family: 'Syne', sans-serif;
+      line-height: 1.1;
+      letter-spacing: -0.02em;
+    }
+
+    a { text-decoration: none; color: inherit; }
+    ul { list-style: none; }
+
+    .container {
+      width: min(var(--container-width), 100% - 3rem);
+      margin-inline: auto;
+    }
+
+    .section-pad { padding-block: clamp(5rem, 10vw, 8rem); }
+
+    /* ==========================================================================
+       COMPONENTS (Buttons, Badges)
+       ========================================================================== */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 0.8rem 1.8rem;
+      border-radius: 999px;
+      font-weight: 700;
+      font-size: 0.95rem;
+      transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+      cursor: pointer;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .btn-primary {
+      background: linear-gradient(135deg, var(--primary), var(--accent-1));
+      color: #fff;
+      border: 1px solid rgba(255,255,255,0.1);
+      box-shadow: 0 0 20px var(--primary-glow);
+    }
+
+    .btn-primary:hover {
+      transform: translateY(-2px) scale(1.02);
+      box-shadow: 0 0 30px rgba(139, 92, 246, 0.6);
+    }
+
+    .btn-ghost {
+      background: rgba(255,255,255,0.03);
+      color: var(--text-main);
+      border: 1px solid var(--border-light);
+      backdrop-filter: blur(10px);
+    }
+
+    .btn-ghost:hover {
+      background: rgba(255,255,255,0.08);
+      border-color: var(--border-glow);
+      transform: translateY(-2px);
+    }
+
+    /* ==========================================================================
+       NAVIGATION (Glassmorphism)
+       ========================================================================== */
+    .site-header {
+      position: fixed;
+      top: 0; left: 0; right: 0;
+      z-index: 100;
+      background: rgba(5, 7, 10, 0.6);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border-bottom: 1px solid var(--border-light);
+      transition: transform 0.3s ease;
+    }
+
+    .nav-shell {
+      height: 80px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .brand {
+      font-size: 1.5rem;
+      font-weight: 800;
+      background: linear-gradient(to right, #fff, var(--text-muted));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .site-nav {
+      display: flex;
+      align-items: center;
+      gap: 2rem;
+    }
+
+    .nav-link {
+      font-weight: 600;
+      color: var(--text-muted);
+      position: relative;
+      padding: 0.5rem 0;
+      transition: color 0.3s;
+    }
+
+    .nav-link::after {
+      content: '';
+      position: absolute;
+      bottom: 0; left: 0;
+      width: 100%; height: 2px;
+      background: var(--primary);
+      transform: scaleX(0);
+      transform-origin: right;
+      transition: transform 0.3s ease;
+    }
+
+    .nav-link:hover, .nav-link.active { color: #fff; }
+    .nav-link:hover::after, .nav-link.active::after {
+      transform: scaleX(1);
+      transform-origin: left;
+    }
+
+    /* Mobile Menu Toggle */
+    .menu-toggle {
+      display: none;
+      background: transparent;
+      border: none;
+      cursor: pointer;
+      width: 30px;
+      height: 20px;
+      position: relative;
+      z-index: 101;
+    }
+    .menu-bar {
+      position: absolute;
+      width: 100%; height: 2px;
+      background: #fff;
+      transition: 0.3s;
+    }
+    .menu-bar:nth-child(1) { top: 0; }
+    .menu-bar:nth-child(2) { top: 9px; }
+    .menu-bar:nth-child(3) { bottom: 0; }
+    .menu-toggle.is-active .menu-bar:nth-child(1) { transform: rotate(45deg); top: 9px; }
+    .menu-toggle.is-active .menu-bar:nth-child(2) { opacity: 0; }
+    .menu-toggle.is-active .menu-bar:nth-child(3) { transform: rotate(-45deg); bottom: 9px; }
+
+    /* ==========================================================================
+       HERO SECTION (Advanced Asymmetric Layout)
+       ========================================================================== */
+    .hero {
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      position: relative;
+      padding-top: 80px; /* Offset nav */
+    }
+
+    /* Ambient Glows */
+    .hero-glow-1, .hero-glow-2 {
+      position: absolute;
+      border-radius: 50%;
+      filter: blur(100px);
+      z-index: -1;
+      opacity: 0.5;
+    }
+    .hero-glow-1 {
+      top: 20%; left: -10%;
+      width: 50vw; height: 50vw;
+      background: var(--primary-glow);
+    }
+    .hero-glow-2 {
+      bottom: -10%; right: -10%;
+      width: 40vw; height: 40vw;
+      background: rgba(139, 92, 246, 0.3);
+    }
+
+    .hero-layout {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 4rem;
+      align-items: center;
+    }
+
+    .status-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      padding: 0.4rem 1rem;
+      background: rgba(16, 185, 129, 0.1);
+      border: 1px solid rgba(16, 185, 129, 0.2);
+      border-radius: 999px;
+      color: var(--accent-2);
+      font-size: 0.8rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      margin-bottom: 1.5rem;
+    }
+
+    .status-dot {
+      width: 8px; height: 8px;
+      background: var(--accent-2);
+      border-radius: 50%;
+      box-shadow: 0 0 10px var(--accent-2);
+      animation: pulse 2s infinite;
+    }
+    @keyframes pulse {
+      0% { box-shadow: 0 0 0 0 rgba(16,185,129,0.7); }
+      70% { box-shadow: 0 0 0 6px rgba(16,185,129,0); }
+      100% { box-shadow: 0 0 0 0 rgba(16,185,129,0); }
+    }
+
+    .hero-content h1 {
+      font-size: clamp(3.5rem, 8vw, 6.5rem);
+      margin-bottom: 0.5rem;
+    }
+
+    .hero-tagline {
+      font-size: clamp(1.2rem, 3vw, 2rem);
+      font-weight: 700;
+      color: var(--text-muted);
+      margin-bottom: 1.5rem;
+    }
+
+    #typing-text {
+      color: var(--primary);
+      border-right: 2px solid var(--primary);
+      padding-right: 4px;
+      animation: blinkCursor 0.8s step-end infinite;
+    }
+    @keyframes blinkCursor { 50% { border-color: transparent; } }
+
+    .hero-desc {
+      font-size: 1.1rem;
+      color: var(--text-muted);
+      max-width: 500px;
+      margin-bottom: 2.5rem;
+    }
+
+    .hero-actions { display: flex; gap: 1rem; }
+
+    /* Hero Visuals (Floating Cards) */
+    .hero-visual {
+      position: relative;
+      height: 500px;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+    }
+
+    .orbital-ring {
+      position: absolute;
+      width: 350px; height: 350px;
+      border: 1px dashed rgba(255,255,255,0.15);
+      border-radius: 50%;
+      animation: spin 30s linear infinite;
+    }
+    @keyframes spin { 100% { transform: rotate(360deg); } }
+
+    .glass-card {
+      position: absolute;
+      background: var(--bg-surface);
+      backdrop-filter: blur(12px);
+      border: 1px solid var(--border-light);
+      padding: 1.2rem 1.5rem;
+      border-radius: var(--radius-md);
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+      box-shadow: var(--shadow-float);
+      animation: float 6s ease-in-out infinite;
+      margin-left: var(--mouse-x, 0px);
+  margin-top: var(--mouse-y, 0px);
+  transition: margin 0.4s ease-out;
+    }
+
+    .card-icon {
+      font-size: 1.5rem;
+      background: rgba(255,255,255,0.05);
+      padding: 0.8rem;
+      border-radius: var(--radius-sm);
+    }
+    .card-text h4 { font-size: 1rem; margin-bottom: 0.2rem; }
+    .card-text p { font-size: 0.8rem; color: var(--text-muted); }
+
+    .float-1 { top: 10%; right: 5%; animation-delay: 0s; }
+    .float-2 { top: 45%; left: -5%; animation-delay: -2s; z-index: 2; }
+    .float-3 { bottom: 15%; right: 15%; animation-delay: -4s; }
+
+    @keyframes float {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-15px); }
+    }
+
+    /* ==========================================================================
+       ABOUT SECTION (Bento Grid Layout)
+       ========================================================================== */
+    .section-header { text-align: center; margin-bottom: 4rem; }
+    .section-header h2 { font-size: clamp(2.5rem, 5vw, 4rem); margin-bottom: 1rem; }
+    .section-header p { color: var(--text-muted); font-size: 1.1rem; max-width: 600px; margin: 0 auto; }
+
+    .bento-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      grid-template-rows: auto auto;
+      gap: 1.5rem;
+    }
+
+    .bento-item {
+      background: var(--bg-surface);
+      border: 1px solid var(--border-light);
+      border-radius: var(--radius-lg);
+      padding: 2.5rem;
+      transition: transform 0.3s, border-color 0.3s;
+      position: relative;
+      overflow: hidden;
+    }
+    
+    .bento-item:hover {
+      transform: translateY(-5px);
+      border-color: var(--border-glow);
+      background: var(--bg-surface-hover);
+    }
+
+    .bento-large { grid-column: span 2; }
+    .bento-item h3 { font-size: 1.5rem; margin-bottom: 1rem; color: var(--primary); }
+    .bento-item p { color: var(--text-muted); font-size: 1.05rem; }
+
+    /* ==========================================================================
+       SKILLS SECTION
+       ========================================================================== */
+    .skills-wrapper {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 1rem;
+      justify-content: center;
+      max-width: 900px;
+      margin: 0 auto;
+    }
+
+    .skill-tag {
+      background: rgba(255,255,255,0.03);
+      border: 1px solid var(--border-light);
+      padding: 1rem 2rem;
+      border-radius: 999px;
+      font-size: 1.1rem;
+      font-weight: 600;
+      display: flex;
+      align-items: center;
+      gap: 0.8rem;
+      transition: 0.3s;
+    }
+
+    .skill-tag:hover {
+      background: var(--primary-glow);
+      border-color: var(--primary);
+      transform: scale(1.05);
+      box-shadow: 0 0 20px var(--primary-glow);
+    }
+
+    /* ==========================================================================
+       PROJECTS SECTION (CSS Visuals & 3D Hover)
+       ========================================================================== */
+    .projects-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+      gap: 2.5rem;
+    }
+
+    .project-card {
+      background: var(--bg-surface);
+      border: 1px solid var(--border-light);
+      border-radius: var(--radius-lg);
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+    }
+
+    .project-card:hover {
+      transform: translateY(-10px) scale(1.02);
+      box-shadow: 0 30px 60px rgba(0,0,0,0.5);
+      border-color: rgba(59, 130, 246, 0.5);
+    }
+
+    .project-visual {
+      height: 220px;
+      background: #0b0f19;
+      position: relative;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border-bottom: 1px solid var(--border-light);
+      overflow: hidden;
+    }
+
+    /* Unique Abstract Placeholders for each project */
+    .visual-saas::before {
+      content: ''; position: absolute; width: 150px; height: 100px;
+      border: 2px solid var(--primary); border-radius: 12px;
+      box-shadow: inset 0 0 20px var(--primary-glow);
+    }
+    .visual-ai::before {
+      content: ''; position: absolute; width: 120px; height: 120px;
+      border-radius: 50%; background: radial-gradient(circle, var(--accent-2) 0%, transparent 70%);
+      opacity: 0.3; animation: pulse 3s infinite;
+    }
+    .visual-hw::before {
+      content: ''; position: absolute; width: 100px; height: 100px;
+      background: repeating-linear-gradient(45deg, transparent, transparent 10px, rgba(255,255,255,0.1) 10px, rgba(255,255,255,0.1) 20px);
+    }
+
+    .project-body { padding: 2rem; flex-grow: 1; display: flex; flex-direction: column; }
+    
+    .tech-stack {
+      display: flex; gap: 0.5rem; margin-bottom: 1rem;
+    }
+    .tech-pill {
+      font-size: 0.7rem; font-weight: 800; text-transform: uppercase;
+      padding: 0.3rem 0.6rem; border-radius: 4px;
+      background: rgba(255,255,255,0.05); color: var(--primary);
+    }
+
+    .project-card h3 { font-size: 1.5rem; margin-bottom: 0.8rem; }
+    .project-card p { color: var(--text-muted); font-size: 0.95rem; margin-bottom: 2rem; flex-grow: 1; }
+
+    .project-link {
+      display: inline-flex; align-items: center; justify-content: space-between;
+      color: #fff; font-weight: 700; font-size: 0.9rem;
+      padding: 0.8rem 1.2rem; background: rgba(255,255,255,0.05);
+      border-radius: var(--radius-sm); transition: 0.3s;
+    }
+    .project-link:hover { background: var(--primary); }
+
+    /* ==========================================================================
+       CONTACT SECTION (Animated Gradients)
+       ========================================================================== */
+    .contact-wrapper {
+      position: relative;
+      background: var(--bg-surface);
+      border-radius: var(--radius-lg);
+      padding: 4rem 2rem;
+      text-align: center;
+      overflow: hidden;
+    }
+
+    /* Animated Border Effect */
+    .contact-wrapper::before {
+      content: ''; position: absolute; top: -50%; left: -50%; width: 200%; height: 200%;
+      background: conic-gradient(from 0deg, transparent 0%, var(--primary) 25%, transparent 50%);
+      animation: rotateBorder 10s linear infinite; z-index: 0; pointer-events: none; opacity: 0.3;
+    }
+    @keyframes rotateBorder { 100% { transform: rotate(360deg); } }
+    
+    .contact-inner {
+      position: relative; z-index: 1; background: var(--bg-base);
+      border-radius: calc(var(--radius-lg) - 2px); padding: 3rem 2rem;
+      margin: -3.8rem -1.8rem; /* Counteract padding to show border */
+      border: 1px solid var(--border-light);
+    }
+
+    .contact-inner h2 { font-size: clamp(2rem, 4vw, 3.5rem); margin-bottom: 1rem; }
+    .contact-inner p { color: var(--text-muted); margin-bottom: 2rem; font-size: 1.1rem; }
+
+    /* ==========================================================================
+       FOOTER
+       ========================================================================== */
+    .site-footer {
+      border-top: 1px solid var(--border-light);
+      padding: 2rem 0;
+      text-align: center;
+      color: var(--text-muted);
+    }
+    .footer-content {
+      display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 1rem;
+    }
+    .footer-brand { font-weight: 800; color: #fff; }
+    .social-links { display: flex; gap: 1.5rem; }
+    .social-links a:hover { color: var(--primary); }
+
+    /* ==========================================================================
+       UTILITIES & ANIMATIONS
+       ========================================================================== */
+    .reveal {
+      opacity: 0;
+      transform: translateY(40px);
+      transition: all 0.8s cubic-bezier(0.165, 0.84, 0.44, 1);
+    }
+    .reveal.is-visible { opacity: 1; transform: translateY(0); }
+
+    /* ==========================================================================
+       MEDIA QUERIES (Mobile Responsiveness)
+       ========================================================================== */
+    @media (max-width: 992px) {
+      .hero-layout, .bento-grid { grid-template-columns: 1fr; }
+      .bento-large { grid-column: span 1; }
+      .hero-content { text-align: center; align-items: center; }
+      .hero-visual { display: none; /* Hide complex visual on smaller screens */ }
+    }
+
+    @media (max-width: 768px) {
+      .menu-toggle { display: block; }
+      .site-nav {
+        position: absolute; top: 80px; left: 0; width: 100%;
+        flex-direction: column; background: var(--bg-base);
+        border-bottom: 1px solid var(--border-light); padding: 2rem;
+        clip-path: polygon(0 0, 100% 0, 100% 0, 0 0);
+        transition: clip-path 0.4s ease;
+      }
+      .site-nav.is-open { clip-path: polygon(0 0, 100% 0, 100% 100%, 0 100%); }
+    }
+  </style>
+</head>
+<body>
+
+  <header class="site-header" id="header">
+    <div class="container nav-shell">
+      <a href="#home" class="brand">Hemant Yadav</a>
+      
+      <button class="menu-toggle" aria-label="Toggle Menu">
+        <span class="menu-bar"></span>
+        <span class="menu-bar"></span>
+        <span class="menu-bar"></span>
+      </button>
+
+      <nav class="site-nav">
+        <a href="#about" class="nav-link">About</a>
+        <a href="#skills" class="nav-link">Skills</a>
+        <a href="#projects" class="nav-link">Projects</a>
+        <a href="#contact" class="btn btn-primary">Hire Me</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section id="home" class="hero">
+      <div class="hero-glow-1"></div>
+      <div class="hero-glow-2"></div>
+      
+      <div class="container hero-layout reveal is-visible">
+        <div class="hero-content">
+          <div class="status-badge">
+            <span class="status-dot"></span> Available for Opportunities
+          </div>
+          <h1>Hemant Yadav</h1>
+          <p class="hero-tagline">B.Tech Student &amp; <span id="typing-text"></span></p>
+          <p class="hero-desc">
+            I build highly efficient, scalable web platforms and intelligent hardware systems. 
+            Merging full-stack engineering with machine learning and IoT automation.
+          </p>
+          <div class="hero-actions">
+            <a href="#projects" class="btn btn-primary">View Projects</a>
+            <a href="#contact" class="btn btn-ghost">Contact Me</a>
+          </div>
+        </div>
+
+        <div class="hero-visual">
+          <div class="orbital-ring"></div>
+          
+          <div class="glass-card float-1">
+            <div class="card-icon">⚛️</div>
+            <div class="card-text">
+              <h4>Full-Stack SaaS</h4>
+              <p>React & Database Logic</p>
+            </div>
+          </div>
+          
+          <div class="glass-card float-2">
+            <div class="card-icon">🤖</div>
+            <div class="card-text">
+              <h4>Machine Learning</h4>
+              <p>Predictive Analytics</p>
+            </div>
+          </div>
+          
+          <div class="glass-card float-3">
+            <div class="card-icon">⚙️</div>
+            <div class="card-text">
+              <h4>Embedded Systems</h4>
+              <p>ESP32 Automation</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="about" class="section-pad">
+      <div class="container">
+        <div class="section-header reveal">
+          <h2>Engineering Mindset</h2>
+          <p>Bridging the gap between software algorithms and physical hardware to solve real-world problems.</p>
+        </div>
+
+        <div class="bento-grid">
+          <div class="bento-item bento-large reveal">
+            <h3>The Philosophy</h3>
+            <p>As an engineering student, I don't just write code; I architect systems. My approach is rooted in practicality and high efficiency. Whether I am drafting a React frontend for a property management system or wiring an ESP32 microcontroller for automated environments, my goal is to create resilient, scalable, and impactful technology.</p>
+          </div>
+          <div class="bento-item reveal">
+            <h3>Education</h3>
+            <p><strong>B.Tech Computer Science</strong><br>Currently pursuing my engineering degree with a rigorous focus on core CS fundamentals, competitive problem-solving, and advanced mathematics.</p>
+          </div>
+          <div class="bento-item reveal">
+            <h3>AI & Data</h3>
+            <p>Actively researching and deploying machine learning models, specifically focusing on predictive healthcare analytics and closed-loop data systems.</p>
+          </div>
+          <div class="bento-item bento-large reveal">
+            <h3>Hardware & IoT</h3>
+            <p>I believe software shouldn't be confined to a screen. I have extensive experience in hardware procurement, circuit design, and programming microcontrollers (Arduino/ESP32) to interact with physical sensors and mechanisms.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="skills" class="section-pad" style="background: rgba(15,20,30,0.3);">
+      <div class="container">
+        <div class="section-header reveal">
+          <h2>Technical Arsenal</h2>
+          <p>The tools and languages I use to bring ideas to production.</p>
+        </div>
+
+        <div class="skills-wrapper reveal">
+          <div class="skill-tag"><span style="color: #61DAFB;">⚛️</span> React.js</div>
+          <div class="skill-tag"><span style="color: #F7DF1E;">🟨</span> JavaScript / ES6+</div>
+          <div class="skill-tag"><span style="color: #3776AB;">🐍</span> Python</div>
+          <div class="skill-tag"><span style="color: #E34F26;">🌐</span> HTML5 & Advanced CSS</div>
+          <div class="skill-tag"><span style="color: #4479A1;">🛢️</span> SQL & Databases</div>
+          <div class="skill-tag"><span style="color: #00979D;">⚙️</span> Arduino & ESP32</div>
+          <div class="skill-tag"><span style="color: #f34f29;">📚</span> Git / Version Control</div>
+          <div class="skill-tag"><span style="color: #0088cc;">🧠</span> Machine Learning</div>
+        </div>
+      </div>
+    </section>
+
+    <section id="projects" class="section-pad">
+      <div class="container">
+        <div class="section-header reveal">
+          <h2>Featured Deployments</h2>
+          <p>A selection of recent engineering work spanning SaaS, AI, and Hardware.</p>
+        </div>
+
+        <div class="projects-grid">
+          
+          <article class="project-card reveal">
+            <div class="project-visual visual-saas"></div>
+            <div class="project-body">
+              <div class="tech-stack">
+                <span class="tech-pill">React</span>
+                <span class="tech-pill">SaaS</span>
+                <span class="tech-pill">FinTech</span>
+              </div>
+              <h3>LedgerLease Platform</h3>
+              <p>A comprehensive rental property management SaaS. Engineered the frontend architecture, automated billing logic, and integrated seamless tenant tracking and payment schemas.</p>
+              <a href="#" class="project-link">View Repository <span>→</span></a>
+            </div>
+          </article>
+
+          <article class="project-card reveal">
+            <div class="project-visual visual-ai"></div>
+            <div class="project-body">
+              <div class="tech-stack">
+                <span class="tech-pill">Python</span>
+                <span class="tech-pill">Data Science</span>
+                <span class="tech-pill">ML Models</span>
+              </div>
+              <h3>Predictive Health ML</h3>
+              <p>Developed robust predictive modeling using Python to identify health risk patterns (Diabetes classification) through extensive data preprocessing and feature engineering.</p>
+              <a href="#" class="project-link">View Repository <span>→</span></a>
+            </div>
+          </article>
+
+          <article class="project-card reveal">
+            <div class="project-visual visual-hw"></div>
+            <div class="project-body">
+              <div class="tech-stack">
+                <span class="tech-pill">C++</span>
+                <span class="tech-pill">ESP32</span>
+                <span class="tech-pill">Hardware</span>
+              </div>
+              <h3>AI-Driven Indoor Farming</h3>
+              <p>Designed a closed-loop automated hardware system using microcontrollers to monitor environmental conditions, control irrigation, and optimize plant care dynamically.</p>
+              <a href="#" class="project-link">View Repository <span>→</span></a>
+            </div>
+          </article>
+
+        </div>
+      </div>
+    </section>
+
+    <section id="contact" class="section-pad">
+      <div class="container">
+        <div class="contact-wrapper reveal">
+          <div class="contact-inner">
+            <h2>Ready to Build?</h2>
+            <p>I am currently open to collaborations, challenging projects, and internships. Let's discuss how we can engineer the next big idea.</p>
+            <a href="mailto:hello@example.com" class="btn btn-primary" style="padding: 1rem 3rem; font-size: 1.1rem;">Get In Touch</a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-content">
+      <div class="footer-brand">Hemant Yadav</div>
+      <p>&copy; 2026 Engineered with precision.</p>
+      <div class="social-links">
+        <a href="#">GitHub</a>
+        <a href="#">LinkedIn</a>
+        <a href="#">Twitter</a>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      
+      // 1. Mobile Menu Toggle
+      const menuBtn = document.querySelector('.menu-toggle');
+      const siteNav = document.querySelector('.site-nav');
+      
+      menuBtn.addEventListener('click', () => {
+        menuBtn.classList.toggle('is-active');
+        siteNav.classList.toggle('is-open');
+      });
+
+      // 2. Hide Menu on Link Click
+      document.querySelectorAll('.nav-link').forEach(link => {
+        link.addEventListener('click', () => {
+          menuBtn.classList.remove('is-active');
+          siteNav.classList.remove('is-open');
+        });
+      });
+
+      // 3. Header Scroll Effect
+      const header = document.getElementById('header');
+      window.addEventListener('scroll', () => {
+        if (window.scrollY > 50) {
+          header.style.boxShadow = '0 10px 30px rgba(0,0,0,0.5)';
+          header.style.background = 'rgba(5, 7, 10, 0.9)';
+        } else {
+          header.style.boxShadow = 'none';
+          header.style.background = 'rgba(5, 7, 10, 0.6)';
+        }
+      });
+
+      // 4. Scroll Reveal Animation
+      const revealElements = document.querySelectorAll('.reveal');
+      const revealOptions = { threshold: 0.15, rootMargin: "0px 0px -50px 0px" };
+      
+      const revealOnScroll = new IntersectionObserver(function(entries, observer) {
+        entries.forEach(entry => {
+          if (!entry.isIntersecting) return;
+          entry.target.classList.add('is-visible');
+          observer.unobserve(entry.target);
+        });
+      }, revealOptions);
+
+      revealElements.forEach(el => revealOnScroll.observe(el));
+
+      // 5. Custom Typing Effect
+      const typingTarget = document.getElementById('typing-text');
+      const phrases = ['AI Developer', 'Full-Stack Engineer', 'Hardware Hacker', 'Problem Solver'];
+      let phraseIndex = 0;
+      let charIndex = 0;
+      let isDeleting = false;
+
+      function typeEffect() {
+        const currentPhrase = phrases[phraseIndex];
+        
+        if (isDeleting) {
+          typingTarget.textContent = currentPhrase.substring(0, charIndex - 1);
+          charIndex--;
+        } else {
+          typingTarget.textContent = currentPhrase.substring(0, charIndex + 1);
+          charIndex++;
+        }
+
+        let typeSpeed = isDeleting ? 50 : 100;
+
+        if (!isDeleting && charIndex === currentPhrase.length) {
+          typeSpeed = 2000; // Pause at end of word
+          isDeleting = true;
+        } else if (isDeleting && charIndex === 0) {
+          isDeleting = false;
+          phraseIndex = (phraseIndex + 1) % phrases.length;
+          typeSpeed = 500; // Pause before typing new word
+        }
+
+        setTimeout(typeEffect, typeSpeed);
+      }
+      
+      // Start typing effect
+      setTimeout(typeEffect, 1000);
+    });
+    // 6. Interactive Parallax Floating Cards
+      const heroSection = document.querySelector('.hero');
+      const glassCards = document.querySelectorAll('.glass-card');
+
+      if (heroSection && glassCards.length > 0) {
+        heroSection.addEventListener('mousemove', (e) => {
+          const { clientX, clientY } = e;
+          const centerX = window.innerWidth / 2;
+          const centerY = window.innerHeight / 2;
+
+          glassCards.forEach((card, index) => {
+            // Calculate a different movement ratio for each card to create 3D depth
+            // We use negative values so they "dodge" or push away from the cursor slightly
+            const depth = (index + 1) * 35; 
+            const moveX = (centerX - clientX) / depth;
+            const moveY = (centerY - clientY) / depth;
+
+            // Inject the calculated movement into the CSS variables
+            card.style.setProperty('--mouse-x', `${moveX}px`);
+            card.style.setProperty('--mouse-y', `${moveY}px`);
+          });
+        });
+
+        // Smoothly reset the cards to their original position when the mouse leaves the section
+        heroSection.addEventListener('mouseleave', () => {
+          glassCards.forEach(card => {
+            card.style.setProperty('--mouse-x', '0px');
+            card.style.setProperty('--mouse-y', '0px');
+          });
+        });
+      }
+  </script>
+</body>
+</html>
