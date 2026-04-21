@@ -546,6 +546,7 @@
     .contact-inner h2 { font-size: clamp(2rem, 4vw, 3.5rem); margin-bottom: 1rem; }
     .contact-inner p { color: var(--text-muted); margin-bottom: 2rem; font-size: 1.1rem; }
 
+
     /* ==========================================================================
        FOOTER
        ========================================================================== */
@@ -592,6 +593,30 @@
         transition: clip-path 0.4s ease;
       }
       .site-nav.is-open { clip-path: polygon(0 0, 100% 0, 100% 100%, 0 100%); }
+    }
+    /* Profile Photo Styling */
+    .contact-profile {
+      width: 120px;
+      height: 120px;
+      margin: 0 auto 1.5rem auto;
+      border-radius: 50%;
+      padding: 4px; /* Creates the border thickness */
+      background: linear-gradient(135deg, var(--primary), var(--accent-1));
+      box-shadow: 0 10px 25px var(--primary-glow);
+      transition: transform 0.4s ease;
+    }
+    
+    .contact-profile:hover {
+      transform: scale(1.05) translateY(-5px);
+    }
+
+    .contact-profile img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      border-radius: 50%;
+      border: 4px solid var(--bg-base); /* Matches the dark background */
+      background: var(--bg-surface); /* Fallback if image doesn't load */
     }
   </style>
 </head>
@@ -659,10 +684,9 @@
           
           <div class="glass-card float-3">
             <div class="card-icon">⚙️</div>
-            <div class="card-text">
-              <h4>Embedded Systems</h4>
-              <p>ESP32 Automation</p>
-            </div>
+            <<div class="bento-item bento-large reveal">
+            <h3>Algorithms & Backend</h3>
+          </div>
           </div>
         </div>
       </div>
@@ -678,7 +702,7 @@
         <div class="bento-grid">
           <div class="bento-item bento-large reveal">
             <h3>The Philosophy</h3>
-            <p>As an engineering student, I don't just write code; I architect systems. My approach is rooted in practicality and high efficiency. Whether I am drafting a React frontend for a property management system or wiring an ESP32 microcontroller for automated environments, my goal is to create resilient, scalable, and impactful technology.</p>
+            <p>As an engineering student, I don't just write code; I architect systems. My approach is rooted in practicality and high efficiency. Whether I am drafting a React frontend for a property management system or designing robust backend architectures to handle complex data, my goal is to create resilient, scalable, and impactful technology.</p>
           </div>
           <div class="bento-item reveal">
             <h3>Education</h3>
@@ -689,10 +713,10 @@
             <p>Actively researching and deploying machine learning models, specifically focusing on predictive healthcare analytics and closed-loop data systems.</p>
           </div>
           <div class="bento-item bento-large reveal">
-            <h3>Hardware & IoT</h3>
-            <p>I believe software shouldn't be confined to a screen. I have extensive experience in hardware procurement, circuit design, and programming microcontrollers (Arduino/ESP32) to interact with physical sensors and mechanisms.</p>
+            <h3>Algorithms & Backend</h3>
+            <p>I focus heavily on building a strong foundation in data structures and algorithmic problem-solving. I enjoy architecting robust backend APIs and optimizing database queries to ensure applications run smoothly and scale effectively.</p>
           </div>
-        </div>
+</div>
       </div>
     </section>
 
@@ -775,6 +799,10 @@
       <div class="container">
         <div class="contact-wrapper reveal">
           <div class="contact-inner">
+            
+            <div class="contact-profile">
+              <img src="your-photo.jpg" alt="Yash - Engineering Student">
+            </div>
             <h2>Ready to Build?</h2>
             <p>I am currently open to collaborations, challenging projects, and internships. Let's discuss how we can engineer the next big idea.</p>
             <a href="mailto:hello@example.com" class="btn btn-primary" style="padding: 1rem 3rem; font-size: 1.1rem;">Get In Touch</a>
@@ -844,7 +872,7 @@
 
       // 5. Custom Typing Effect
       const typingTarget = document.getElementById('typing-text');
-      const phrases = ['AI Developer', 'Full-Stack Engineer', 'Hardware Hacker', 'Problem Solver'];
+      const phrases = ['B.Tech Sophomore', 'Software Student', 'Hardware Hobbyist', 'Tech Enthusiast'];
       let phraseIndex = 0;
       let charIndex = 0;
       let isDeleting = false;
