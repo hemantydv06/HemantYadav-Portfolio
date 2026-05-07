@@ -18,7 +18,7 @@
       --accent-2: #10b981;
       --border-light: rgba(255, 255, 255, 0.08);
       --radius-lg: 24px;
-      --container-width: 1000px; /* Slightly narrower for reading text */
+      --container-width: 1100px; 
     }
 
     *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
@@ -78,20 +78,25 @@
     }
 
     .report-section h2 { color: var(--primary); font-size: 2rem; margin-bottom: 1.5rem; border-bottom: 1px solid var(--border-light); padding-bottom: 0.5rem; }
-    .report-section h3 { font-size: 1.3rem; margin: 2rem 0 1rem 0; color: #fff; }
+    .report-section h3 { font-size: 1.3rem; margin: 2.5rem 0 1rem 0; color: #fff; }
     .report-section p { color: var(--text-muted); margin-bottom: 1rem; }
     .report-section ul { padding-left: 1.5rem; margin-bottom: 1rem; color: var(--text-muted); }
     .report-section li { margin-bottom: 0.5rem; }
     
     /* Tables */
-    .table-wrapper { overflow-x: auto; margin-top: 1.5rem; border-radius: 12px; border: 1px solid var(--border-light); }
-    table { width: 100%; border-collapse: collapse; text-align: left; }
-    th, td { padding: 1rem; border-bottom: 1px solid var(--border-light); }
-    th { background: rgba(255,255,255,0.05); font-weight: 700; color: #fff; }
+    .table-wrapper { overflow-x: auto; margin-top: 1.5rem; border-radius: 12px; border: 1px solid var(--border-light); background: rgba(0,0,0,0.2); }
+    table { width: 100%; border-collapse: collapse; text-align: left; white-space: nowrap; }
+    th, td { padding: 1rem; border-bottom: 1px solid var(--border-light); font-size: 0.9rem; }
+    th { background: rgba(255,255,255,0.05); font-weight: 700; color: #fff; text-transform: uppercase; letter-spacing: 0.05em; font-size: 0.8rem; }
     tr:last-child td { border-bottom: none; }
-    tr:hover td { background: rgba(255,255,255,0.02); }
+    tr:hover td { background: rgba(255,255,255,0.03); }
     
-    .highlight-text { color: var(--accent-2); font-weight: 700; }
+    .status-optimal { color: var(--accent-2); font-weight: 800; background: rgba(16, 185, 129, 0.1); padding: 0.2rem 0.6rem; border-radius: 4px; border: 1px solid rgba(16, 185, 129, 0.2); }
+    .status-warn { color: #f59e0b; font-weight: 800; }
+    .status-poor { color: #ef4444; font-weight: 800; }
+    .highlight-text { color: var(--primary); font-weight: 700; }
+    
+    .author-highlight { color: #fff; font-weight: 800; border-bottom: 2px solid var(--primary); padding-bottom: 2px; }
   </style>
 </head>
 <body>
@@ -106,25 +111,20 @@
     <div class="report-hero">
       <div class="glow-bg"></div>
       <h1>MOLED: AI-Driven Indoor Farming Crop Recommendation System</h1>
-      <p class="team"><strong>Engineered By:</strong> Hemant Yadav, Pushkar, Aditya, Maanit, Jaydeep</p>
+      <p class="team">
+        Project By <span class="author-highlight">Hemant Yadav</span> <br>
+        <span style="font-size: 0.9rem; color: #64748b; margin-top: 0.5rem; display: inline-block;">Co-Authors: Pushkar, Aditya, Maanit, Jaydeep</span>
+      </p>
     </div>
 
-    <!-- 1. Executive Summary -->
     <section class="report-section">
       <h2>1. Executive Summary</h2>
-      <p>This project develops a MOLED: AI-driven support system for indoor farming that recommends the most suitable crop for the Area based on environment and soil parameters like (N, P, K, pH, etc). This study involved the rigorous training and tuning of four primary machine learning architectures—K-Nearest Neighbors (KNN), Decision Tree, Random Forest, and Support Vector Machine (SVM)—using a refined dataset of 1,400 agricultural entries. The core objective was to eliminate the guesswork in farming by analyzing specific soil properties, such as Nitrogen, Phosphorus, and Potassium levels, alongside climate data like temperature.</p>
+      <p>This project develops a MOLED: AI-driven support system for indoor farming that recommends the most suitable crop for the area based on environment and soil parameters (N, P, K, pH, etc.). This study involved the rigorous training and tuning of four primary machine learning architectures—K-Nearest Neighbors (KNN), Decision Tree, Random Forest, and Support Vector Machine (SVM)—using a refined dataset of 1,400 agricultural entries. The core objective was to eliminate the guesswork in farming by analyzing specific soil properties alongside climate data like temperature and humidity.</p>
     </section>
 
-    <!-- 2. Problem Understanding -->
     <section class="report-section">
-      <h2>2. Problem Architecture</h2>
-      <h3>Problem Description</h3>
-      <p>Indoor farming faces a critical challenge: selecting the optimal crop for a given set of environmental conditions without traditional farming expertise. This project builds an intelligent decision support system that analyses soil nutrient levels, ambient conditions, and proximity factors to recommend the best-suited crop for indoor cultivation.</p>
-      
-      <h3>Machine Learning Problem Type</h3>
-      <p><strong>Multi-Class Classification:</strong> The model assigns one crop label out of 19 possible classes to each input sample based on its environmental and soil feature vector.</p>
-
-      <h3>Target Variable and Input Features</h3>
+      <h2>2. Data Architecture & Preprocessing</h2>
+      <h3>Input Features & Target Variables</h3>
       <div class="table-wrapper">
         <table>
           <thead>
@@ -135,49 +135,156 @@
             </tr>
           </thead>
           <tbody>
-            <tr><td>N</td><td>Nitrogen content in soil (mg/kg)</td><td>Integer</td></tr>
-            <tr><td>P</td><td>Phosphorous content in soil (mg/kg)</td><td>Integer</td></tr>
-            <tr><td>K</td><td>Potassium content in soil (mg/kg)</td><td>Integer</td></tr>
+            <tr><td>N, P, K</td><td>Nitrogen, Phosphorous, Potassium content in soil (mg/kg)</td><td>Integer</td></tr>
             <tr><td>temperature</td><td>Ambient temperature (°C)</td><td>Float</td></tr>
             <tr><td>humidity</td><td>Relative humidity (%)</td><td>Float</td></tr>
             <tr><td>ph</td><td>Soil pH value</td><td>Float</td></tr>
             <tr><td>urban_area_proximity</td><td>Proximity to urban area (km)</td><td>Float</td></tr>
+            <tr><td class="highlight-text">label (Target)</td><td class="highlight-text">The crop name (19 indoor-compatible classes after filtering)</td><td class="highlight-text">Categorical</td></tr>
           </tbody>
         </table>
       </div>
 
-      <h3>Sustainable Development Goals (SDGs) Addressed</h3>
+      <h3>Preprocessing Pipeline</h3>
+      <p>The original dataset contained 2,200 records. Crops requiring large outdoor cultivation areas (rice, wheat, maize, cotton, sugarcane) were explicitly filtered out to focus exclusively on indoor-farming-compatible crops. This domain-specific filtering reduced the dataset to 1,900 samples across 19 balanced classes.</p>
       <ul>
-        <li><strong>SDG 2 — Zero Hunger:</strong> Promotes food security through optimised indoor crop production in urban settings.</li>
-        <li><strong>SDG 11 — Sustainable Cities:</strong> Enables urban agriculture by recommending crops suited to indoor environments.</li>
-        <li><strong>SDG 12 — Responsible Consumption:</strong> Reduces resource waste by matching crops to specific conditions.</li>
-        <li><strong>SDG 13 — Climate Action:</strong> Data-driven crop selection reduces dependence on climate-sensitive outdoor agriculture.</li>
+        <li><strong>Train-Test Split:</strong> Split into 70% training and 30% testing sets with stratified sampling.</li>
+        <li><strong>Feature Scaling:</strong> <code>StandardScaler</code> applied to normalise features to zero mean and unit variance.</li>
+        <li><strong>Class Balancing:</strong> Class weights computed to handle residual imbalance in the loss function.</li>
       </ul>
+
+      <h3>Baseline Algorithm Configurations</h3>
+      <div class="table-wrapper">
+        <table>
+          <thead>
+            <tr>
+              <th>Algorithm</th>
+              <th>Library</th>
+              <th>Key Configuration</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr><td>Logistic Regression</td><td>scikit-learn</td><td>class_weight='balanced', max_iter=1000</td></tr>
+            <tr><td>K-Nearest Neighbours (KNN)</td><td>scikit-learn</td><td>n_neighbors=5</td></tr>
+            <tr><td>Random Forest</td><td>scikit-learn</td><td>n_estimators=100, class_weight='balanced'</td></tr>
+            <tr><td>Decision Tree</td><td>scikit-learn</td><td>class_weight='balanced'</td></tr>
+            <tr><td>Support Vector Machine (SVM)</td><td>scikit-learn</td><td>kernel='rbf', class_weight='balanced'</td></tr>
+          </tbody>
+        </table>
+      </div>
     </section>
 
-    <!-- 3. Data Handling -->
     <section class="report-section">
-      <h2>3. Data Handling & Preprocessing</h2>
-      <p>The original dataset contained 2,200 records. Crops requiring large outdoor cultivation areas (rice, wheat, maize, cotton, sugarcane, etc.) were explicitly filtered out to focus exclusively on indoor-farming-compatible crops. This domain-specific filtering reduced the dataset to 1,900 samples across 19 balanced classes.</p>
-      <ul>
-        <li><strong>Train-Test Split:</strong> The dataset was split into 70% training and 30% testing sets with stratified sampling.</li>
-        <li><strong>Feature Scaling:</strong> StandardScaler was applied to normalise all features to zero mean and unit variance.</li>
-        <li><strong>Class Balancing:</strong> Class weights were computed to handle any residual imbalance and ensure the loss function penalised misclassifications proportionally.</li>
-      </ul>
+      <h2>3. Hyperparameter Tuning & Optimization</h2>
+      <p>To ensure maximum accuracy and prevent overfitting, extensive trial grids were run for the core classification models. The logs below detail the insights discovered during the tuning phase.</p>
+
+      <h3>K-Nearest Neighbors (KNN) Tuning Log</h3>
+      <div class="table-wrapper">
+        <table>
+          <thead>
+            <tr>
+              <th>Trial ID</th>
+              <th>K (Neighbors)</th>
+              <th>Weights</th>
+              <th>Metric (Distance)</th>
+              <th>Validation Acc.</th>
+              <th>Status</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr><td>KNN_01</td><td>1</td><td>distance</td><td>euclidean</td><td>57.45%</td><td class="status-poor">Overfitting</td></tr>
+            <tr><td>KNN_02</td><td>1</td><td>distance</td><td>manhattan</td><td>69.59%</td><td class="status-poor">Overfitting</td></tr>
+            <tr><td>KNN_04</td><td>11</td><td>uniform</td><td>manhattan</td><td>82.55%</td><td class="status-warn">Better</td></tr>
+            <tr><td>KNN_06</td><td>21</td><td>uniform</td><td>manhattan</td><td>85.41%</td><td class="status-warn">Excellent</td></tr>
+            <tr><td>KNN_08</td><td>31</td><td>uniform</td><td>manhattan</td><td><strong>86.02%</strong></td><td class="status-optimal">Best</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p style="font-size: 0.9rem; margin-top: 0.5rem;"><strong>Insight:</strong> The mathematical peak of the algorithm was achieved by pushing K to 31 with Manhattan distance, resulting in an ironclad 3.47% accuracy gap between training and testing.</p>
+
+      <h3>Random Forest Tuning Log</h3>
+      <div class="table-wrapper">
+        <table>
+          <thead>
+            <tr>
+              <th>Trial ID</th>
+              <th>n_estimators</th>
+              <th>Max Depth</th>
+              <th>Min Samples Split</th>
+              <th>Validation Acc.</th>
+              <th>Status</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr><td>RF_01</td><td>10</td><td>5</td><td>2</td><td>96.19%</td><td class="status-warn">Baseline</td></tr>
+            <tr><td>RF_03</td><td>10</td><td>10</td><td>5</td><td>97.40%</td><td class="status-warn">Better</td></tr>
+            <tr><td>RF_04</td><td>10</td><td>15</td><td>5</td><td><strong>98.15%</strong></td><td class="status-optimal">Optimal</td></tr>
+            <tr><td>RF_06</td><td>500</td><td>None</td><td>2</td><td>98.55%</td><td class="status-poor">Overfitting?</td></tr>
+            <tr><td>RF_07</td><td>50</td><td>3</td><td>10</td><td>92.10%</td><td class="status-poor">Underfitting</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p style="font-size: 0.9rem; margin-top: 0.5rem;"><strong>Insight:</strong> RF_04 provided the best balance. Higher complexity (RF_06) showed validation plateauing compared to training, indicating early signs of overfitting.</p>
+
+      <h3>Decision Tree Tuning Log</h3>
+      <div class="table-wrapper">
+        <table>
+          <thead>
+            <tr>
+              <th>Trial ID</th>
+              <th>Criterion</th>
+              <th>Max Depth</th>
+              <th>Min Split</th>
+              <th>Test Acc.</th>
+              <th>Status</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr><td>DT_01</td><td>entropy</td><td>3</td><td>2</td><td>57.14%</td><td class="status-poor">Underfitting</td></tr>
+            <tr><td>DT_03</td><td>entropy</td><td>5</td><td>2</td><td>98.81%</td><td class="status-optimal">Optimal</td></tr>
+            <tr><td>DT_05</td><td>entropy</td><td>7</td><td>10</td><td><strong>99.52%</strong></td><td class="status-optimal">Best</td></tr>
+            <tr><td>DT_07</td><td>entropy</td><td>9</td><td>2</td><td>99.76%</td><td class="status-warn">Slight Overfit</td></tr>
+            <tr><td>DT_09</td><td>entropy</td><td>15</td><td>20</td><td>99.05%</td><td class="status-poor">Overfitting</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p style="font-size: 0.9rem; margin-top: 0.5rem;"><strong>Insight:</strong> Trial DT_05 achieved the best balance of accuracy and generalization (lowest gap). Perfect training scores at higher depths suggested memorization of outliers.</p>
+
+      <h3>Support Vector Machine (SVM) Tuning Log</h3>
+      <div class="table-wrapper">
+        <table>
+          <thead>
+            <tr>
+              <th>Trial ID</th>
+              <th>Kernel</th>
+              <th>C (Regularization)</th>
+              <th>Gamma</th>
+              <th>Validation Acc.</th>
+              <th>Status</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr><td>SVM_01</td><td>linear</td><td>0.1</td><td>N/A</td><td>91.80%</td><td class="status-poor">Underfitting</td></tr>
+            <tr><td>SVM_04</td><td>rbf</td><td>0.1</td><td>scale</td><td>93.60%</td><td class="status-warn">Good</td></tr>
+            <tr><td>SVM_05</td><td>rbf</td><td>1</td><td>scale</td><td><strong>94.74%</strong></td><td class="status-optimal">Best</td></tr>
+            <tr><td>SVM_08</td><td>poly</td><td>1</td><td>scale</td><td>92.80%</td><td class="status-warn">Good</td></tr>
+            <tr><td>SVM_10</td><td>rbf</td><td>1</td><td>scale (no scale)</td><td>90.80%</td><td class="status-poor">Poor</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p style="font-size: 0.9rem; margin-top: 0.5rem;"><strong>Insight:</strong> The RBF kernel (SVM_05) provided the optimal balance, capturing complex non-linear feature interactions. Without feature scaling (SVM_10), performance dropped significantly.</p>
     </section>
 
-    <!-- 4. Evaluation -->
     <section class="report-section">
-      <h2>4. Model Evaluation & Results</h2>
-      <p>Six distinct algorithms were trained and evaluated on the processed dataset. The comparative performance is detailed below:</p>
-
+      <h2>4. Final Model Comparison & Conclusion</h2>
+      
       <div class="table-wrapper">
         <table>
           <thead>
             <tr>
               <th>Rank</th>
               <th>Model Architecture</th>
-              <th>Test Accuracy</th>
+              <th>Final Accuracy</th>
             </tr>
           </thead>
           <tbody>
@@ -191,18 +298,8 @@
         </table>
       </div>
 
-      <h3>Key Findings & Interpretation</h3>
-      <ul>
-        <li><strong>Ensemble Supremacy:</strong> Random Forest achieved the highest overall accuracy due to ensemble averaging and decorrelated trees.</li>
-        <li><strong>Non-Linear Boundaries:</strong> SVM with RBF kernel effectively captured complex non-linear boundaries within the 8-dimensional feature space.</li>
-        <li><strong>Scaling Impact:</strong> KNN benefited strongly from feature scaling due to its reliance on distance metrics.</li>
-        <li><strong>Engineered Features:</strong> The custom <code>NPK_sum</code> feature successfully improved the predictive power across all evaluated models.</li>
-      </ul>
-    </section>
-
-    <section class="report-section" style="text-align: center; background: rgba(59, 130, 246, 0.05); border-color: rgba(59, 130, 246, 0.2);">
-      <h2>Conclusion</h2>
-      <p style="font-size: 1.1rem; max-width: 800px; margin: 0 auto;">The AI-driven decision support system achieved strong multi-class classification performance on 19 indoor-compatible crops. The complete pipeline—from preprocessing to multi-model comparison—demonstrates how experimental models can be successfully converted into practical, highly-accurate decision support tools for the future of indoor agriculture.</p>
+      <h3>Conclusion</h3>
+      <p>The AI-driven decision support system achieved strong multi-class classification performance on 19 indoor-compatible crops. <strong>Random Forest emerged as the top-performing model</strong>, with ensemble methods proving to be the most robust against the tabular dataset. Furthermore, the introduction of a custom engineered feature (<code>NPK_sum</code>) improved predictive power across the board. The complete pipeline—from preprocessing and scaling to multi-model comparison—demonstrates how experimental machine learning can be successfully converted into highly-accurate decision support tools for the future of indoor agriculture.</p>
     </section>
   </main>
 
