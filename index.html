@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="description" content="Hemant's responsive e-portfolio showcasing software, AI, and hardware projects.">
+  <meta name="description" content="Hemant's responsive e-portfolio showcasing software, AI, and backend projects.">
   <title>Hemant Yadav | Engineering Portfolio</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -77,7 +77,6 @@
       position: fixed;
       inset: 0;
       z-index: -1;
-      /* Increased opacity from 0.03 to 0.08 here 👇 */
       background-image: 
         linear-gradient(to right, rgba(255, 255, 255, 0.08) 1px, transparent 1px),
         linear-gradient(to bottom, rgba(255, 255, 255, 0.08) 1px, transparent 1px);
@@ -354,8 +353,8 @@
       box-shadow: var(--shadow-float);
       animation: float 6s ease-in-out infinite;
       margin-left: var(--mouse-x, 0px);
-  margin-top: var(--mouse-y, 0px);
-  transition: margin 0.4s ease-out;
+      margin-top: var(--mouse-y, 0px);
+      transition: margin 0.4s ease-out;
     }
 
     .card-icon {
@@ -489,9 +488,11 @@
       border-radius: 50%; background: radial-gradient(circle, var(--accent-2) 0%, transparent 70%);
       opacity: 0.3; animation: pulse 3s infinite;
     }
-    .visual-hw::before {
-      content: ''; position: absolute; width: 100px; height: 100px;
-      background: repeating-linear-gradient(45deg, transparent, transparent 10px, rgba(255,255,255,0.1) 10px, rgba(255,255,255,0.1) 20px);
+    .visual-backend::before {
+      content: ''; position: absolute; width: 110px; height: 90px;
+      border: 2px solid rgba(255, 255, 255, 0.1); border-radius: 8px;
+      box-shadow: inset 0 0 20px rgba(255, 255, 255, 0.05);
+      background: repeating-linear-gradient(0deg, transparent, transparent 15px, rgba(255,255,255,0.05) 15px, rgba(255,255,255,0.05) 30px);
     }
 
     .project-body { padding: 2rem; flex-grow: 1; display: flex; flex-direction: column; }
@@ -654,8 +655,8 @@
           <h1>Hemant Yadav</h1>
           <p class="hero-tagline">B.Tech Student &amp; <span id="typing-text"></span></p>
           <p class="hero-desc">
-            I build highly efficient, scalable web platforms and intelligent hardware systems. 
-            Merging full-stack engineering with machine learning and IoT automation.
+            I build highly efficient, scalable web platforms and intelligent software systems. 
+            Merging full-stack engineering with machine learning architectures.
           </p>
           <div class="hero-actions">
             <a href="#projects" class="btn btn-primary">View Projects</a>
@@ -683,10 +684,10 @@
           </div>
           
           <div class="glass-card float-3">
-            <div class="card-icon">⚙️</div>
+            <div class="card-icon">🛢️</div>
             <div class="card-text">
-              <h3>Algorithms & Backend</h3>
-              <p>Building scalable backends and efficient algorithms</p>
+              <h4>Algorithms & Backend</h4>
+              <p>Scalable APIs & SQL</p>
             </div>
           </div>
         </div>
@@ -697,7 +698,7 @@
       <div class="container">
         <div class="section-header reveal">
           <h2>Engineering Mindset</h2>
-          <p>Bridging the gap between software algorithms and physical hardware to solve real-world problems.</p>
+          <p>Bridging the gap between software algorithms and efficient architecture to solve real-world problems.</p>
         </div>
 
         <div class="bento-grid">
@@ -711,13 +712,13 @@
           </div>
           <div class="bento-item reveal">
             <h3>AI & Data</h3>
-            <p>Actively researching and deploying machine learning models, specifically focusing on predictive healthcare analytics and closed-loop data systems.</p>
+            <p>Actively researching and deploying machine learning models, specifically focusing on predictive analytics and decision-support systems.</p>
           </div>
           <div class="bento-item bento-large reveal">
             <h3>Algorithms & Backend</h3>
             <p>I focus heavily on building a strong foundation in data structures and algorithmic problem-solving. I enjoy architecting robust backend APIs and optimizing database queries to ensure applications run smoothly and scale effectively.</p>
           </div>
-</div>
+        </div>
       </div>
     </section>
 
@@ -734,7 +735,6 @@
           <div class="skill-tag"><span style="color: #3776AB;">🐍</span> Python</div>
           <div class="skill-tag"><span style="color: #E34F26;">🌐</span> HTML5 & Advanced CSS</div>
           <div class="skill-tag"><span style="color: #4479A1;">🛢️</span> SQL & Databases</div>
-          <div class="skill-tag"><span style="color: #00979D;">⚙️</span> Arduino & ESP32</div>
           <div class="skill-tag"><span style="color: #f34f29;">📚</span> Git / Version Control</div>
           <div class="skill-tag"><span style="color: #0088cc;">🧠</span> Machine Learning</div>
         </div>
@@ -745,7 +745,7 @@
       <div class="container">
         <div class="section-header reveal">
           <h2>Featured Deployments</h2>
-          <p>A selection of recent engineering work spanning SaaS, AI, and Hardware.</p>
+          <p>A selection of recent engineering work spanning SaaS, AI, and Backend Architecture.</p>
         </div>
 
         <div class="projects-grid">
@@ -760,7 +760,7 @@
               </div>
               <h3>LedgerLease Platform</h3>
               <p>A comprehensive rental property management SaaS. Engineered the frontend architecture, automated billing logic, and integrated seamless tenant tracking and payment schemas.</p>
-              <a href="#" class="project-link">View Repository <span>→</span></a>
+              <a href="https://github.com/hemantydv06/ledgerlease" target="_blank" rel="noopener noreferrer" class="project-link">View Repository <span>→</span></a>
             </div>
           </article>
 
@@ -769,26 +769,26 @@
             <div class="project-body">
               <div class="tech-stack">
                 <span class="tech-pill">Python</span>
-                <span class="tech-pill">Data Science</span>
-                <span class="tech-pill">ML Models</span>
+                <span class="tech-pill">Scikit-Learn</span>
+                <span class="tech-pill">Random Forest</span>
               </div>
-              <h3>Predictive Health ML</h3>
-              <p>Developed robust predictive modeling using Python to identify health risk patterns (Diabetes classification) through extensive data preprocessing and feature engineering.</p>
-              <a href="#" class="project-link">View Repository <span>→</span></a>
+              <h3>MOLED: AI Crop Recommender</h3>
+              <p>An intelligent decision support system that analyzes soil nutrients and ambient conditions to recommend optimal crops for indoor farming, achieving 97.54% prediction accuracy.</p>
+              <a href="https://github.com/hemantydv06/moled-crop-recommender" target="_blank" rel="noopener noreferrer" class="project-link">View Repository <span>→</span></a>
             </div>
           </article>
 
           <article class="project-card reveal">
-            <div class="project-visual visual-hw"></div>
+            <div class="project-visual visual-backend"></div>
             <div class="project-body">
               <div class="tech-stack">
-                <span class="tech-pill">C++</span>
-                <span class="tech-pill">ESP32</span>
-                <span class="tech-pill">Hardware</span>
+                <span class="tech-pill">Java</span>
+                <span class="tech-pill">SQL</span>
+                <span class="tech-pill">Backend</span>
               </div>
-              <h3>AI-Driven Indoor Farming</h3>
-              <p>Designed a closed-loop automated hardware system using microcontrollers to monitor environmental conditions, control irrigation, and optimize plant care dynamically.</p>
-              <a href="#" class="project-link">View Repository <span>→</span></a>
+              <h3>Database Management API</h3>
+              <p>Engineered a secure backend REST architecture using Java and SQL to manage relational data, featuring optimized querying and robust data handling protocols.</p>
+              <a href="https://github.com/hemantydv06/backend-api" target="_blank" rel="noopener noreferrer" class="project-link">View Repository <span>→</span></a>
             </div>
           </article>
 
@@ -802,11 +802,11 @@
           <div class="contact-inner">
             
             <div class="contact-profile">
-              <img src="your-photo.jpg" alt="Yash - Engineering Student">
+              <img src="yash-pic.jpg" alt="Hemant - Engineering Student">
             </div>
             <h2>Ready to Build?</h2>
             <p>I am currently open to collaborations, challenging projects, and internships. Let's discuss how we can engineer the next big idea.</p>
-            <a href="mailto:hello@example.com" class="btn btn-primary" style="padding: 1rem 3rem; font-size: 1.1rem;">Get In Touch</a>
+            <a href="mailto:yadavhemant1002@gmail.com" class="btn btn-primary" style="padding: 1rem 3rem; font-size: 1.1rem;">Get In Touch</a>
           </div>
         </div>
       </div>
@@ -818,9 +818,9 @@
       <div class="footer-brand">Hemant Yadav</div>
       <p>&copy; 2026 Engineered with precision.</p>
       <div class="social-links">
-        <a href="#">GitHub</a>
-        <a href="#">LinkedIn</a>
-        <a href="#">Twitter</a>
+        <a href="https://github.com/hemantydv06" target="_blank" rel="noopener noreferrer">GitHub</a>
+        <a href="www.linkedin.com/in/hemantydvvv" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+        <a href="https://twitter.com/" target="_blank" rel="noopener noreferrer">Twitter</a>
       </div>
     </div>
   </footer>
@@ -873,7 +873,7 @@
 
       // 5. Custom Typing Effect
       const typingTarget = document.getElementById('typing-text');
-      const phrases = ['B.Tech Sophomore', 'Software Student', 'Hardware Hobbyist', 'Tech Enthusiast'];
+      const phrases = ['B.Tech Sophomore', 'Software Student', 'AI Enthusiast', 'Problem Solver'];
       let phraseIndex = 0;
       let charIndex = 0;
       let isDeleting = false;
@@ -905,8 +905,8 @@
       
       // Start typing effect
       setTimeout(typeEffect, 1000);
-    });
-    // 6. Interactive Parallax Floating Cards
+      
+      // 6. Interactive Parallax Floating Cards (Fixed Scope)
       const heroSection = document.querySelector('.hero');
       const glassCards = document.querySelectorAll('.glass-card');
 
@@ -917,19 +917,15 @@
           const centerY = window.innerHeight / 2;
 
           glassCards.forEach((card, index) => {
-            // Calculate a different movement ratio for each card to create 3D depth
-            // We use negative values so they "dodge" or push away from the cursor slightly
             const depth = (index + 1) * 35; 
             const moveX = (centerX - clientX) / depth;
             const moveY = (centerY - clientY) / depth;
 
-            // Inject the calculated movement into the CSS variables
             card.style.setProperty('--mouse-x', `${moveX}px`);
             card.style.setProperty('--mouse-y', `${moveY}px`);
           });
         });
 
-        // Smoothly reset the cards to their original position when the mouse leaves the section
         heroSection.addEventListener('mouseleave', () => {
           glassCards.forEach(card => {
             card.style.setProperty('--mouse-x', '0px');
@@ -937,6 +933,7 @@
           });
         });
       }
+    }); // This closes the DOMContentLoaded event listener correctly
   </script>
 </body>
 </html>
